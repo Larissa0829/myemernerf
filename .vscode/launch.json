@@ -1,0 +1,73 @@
+{
+    // 使用 IntelliSense 了解相关属性。 
+    // 悬停以查看现有属性的描述。
+    // 欲了解更多信息，请访问: https://go.microsoft.com/fwlink/?linkid=830387
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "Python 调试程序: preprocess.py",
+            "type": "debugpy",
+            "request": "launch",
+            "program": "${workspaceFolder}/preprocess.py",
+            "console": "integratedTerminal",
+            "args": [
+                "--data_root",
+                "data/waymo/raw/",
+                "--target_dir",
+                "data/waymo/processed",
+                "--split",
+                "training",
+                "--process_keys",
+                "lidar",
+                "images",
+                "lidar",
+                "calib",
+                "pose",
+                "dynamic_masks",
+                "--workers",
+                "1",
+                "--scene_ids",
+                "427",
+            ],
+        },
+        { // python generate_sky_mask.py --datadir data/waymo/processed/training/002 --sam_checkpoint checkpoints/sam_vit_h_4b8939.pth
+            "name": "Python 调试程序: generate_sky_mask.py",
+            "type": "debugpy",
+            "request": "launch",
+            "program": "${workspaceFolder}/generate_sky_mask.py",
+            "console": "integratedTerminal",
+            "args": [
+                "--datadir",
+                "data/waymo/processed/training/090",
+                "--sam_checkpoint",
+                "checkpoints/sam_vit_h_4b8939.pth"
+            ],
+            "justMyCode": false,
+        },
+        {
+            "name": "Python: train_emernerf.py",
+            "type": "debugpy",
+            "request": "launch",
+            "program": "${workspaceFolder}/train_emernerf.py",
+            "console": "integratedTerminal",
+            "args": [
+                "--config_file",
+                "configs/default_config.yaml",
+                "--output_root",
+                "output",
+                "--project",
+                "training",
+                "--run_name",
+                "2",
+                "data.scene_idx=16",
+                "data.pixel_source.load_size=[160,240]",
+                // "data.pixel_source.load_size=[1280,1920]",
+                "data.pixel_source.num_cams=1",
+                "data.start_timestep=0",
+                "data.end_timestep=-1"
+                // The line below is commented out in the original command.
+                // "--render_data_video_only",
+            ]
+        },
+    ]
+}
